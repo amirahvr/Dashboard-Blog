@@ -1,0 +1,169 @@
+<div style="background: rgb(255, 255, 255); border-radius: 12px; border: 2px solid rgb(224, 213, 236); box-shadow: rgba(150, 90, 200, 0.1) 0px 8px 20px; color: #333333; font-family: &quot;Segoe UI&quot;, sans-serif; margin: auto; max-width: 750px; padding: 20px;">
+    <div class="separator" style="clear: both;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi3dtUG7nRCUg31uM7yI5R6VHVGOe2bbRY-rbjXBj9UgiocujTjebIc8Rl3RKE7C6GbYLvNWc-rSJ5Gr8lr7WJJMQxKrXgatVyTbWIW9s3VOQyVSPM2tUeH04son_ZEMOs5S2iSb5TdXbq4GLw51x4qiwooCPbpryqGDdpkG2d1i_KxcB-nQp_8_Ysng78/s613/Screenshot%202025-07-18%20230034.png" style="display: block; padding: 1em 0px; text-align: center;"><img alt="" border="0" data-original-height="247" data-original-width="613" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi3dtUG7nRCUg31uM7yI5R6VHVGOe2bbRY-rbjXBj9UgiocujTjebIc8Rl3RKE7C6GbYLvNWc-rSJ5Gr8lr7WJJMQxKrXgatVyTbWIW9s3VOQyVSPM2tUeH04son_ZEMOs5S2iSb5TdXbq4GLw51x4qiwooCPbpryqGDdpkG2d1i_KxcB-nQp_8_Ysng78/s320/Screenshot%202025-07-18%20230034.png" width="320" /></a></div>
+  
+  <h2 style="color: #864cbf;">🧠 Mental Health Checker Mini</h2>
+  <p style="font-style: italic; margin-bottom: 20px;">
+    ✨ <strong><em>Gimana kabarmu hari ini?</em></strong><br />
+    Yuk, luangkan waktu sebentar untuk cek kondisi emosimu.<br />
+    Nggak harus sempurna — cukup jujur sama diri sendiri 💛
+  </p>
+  
+
+
+  <form id="mentalForm">
+    <div id="pertanyaan"></div>
+
+    <div style="margin-top: 30px;">
+      <label>Apakah kamu sudah bersyukur hari ini?</label>
+      <select id="syukur" onchange="toggleSyukur()" style="border-radius: 6px; border: 1px solid rgb(204, 204, 204); font-size: 14px; margin-top: 5px; padding: 10px; width: 100%;">
+        <option value="Belum">Belum</option>
+        <option value="Sudah">Sudah</option>
+      </select>
+      <div id="syukurBox" style="display: none; margin-top: 15px;">
+        <label>Apa yang kamu syukuri hari ini?</label>
+        <textarea id="syukurIsi" placeholder="Contoh: Aku masih bisa melihat matahari hari ini ☀️" style="border-radius: 6px; border: 1px solid rgb(204, 204, 204); font-size: 14px; height: 70px; padding: 10px; resize: vertical; width: 100%;"></textarea>
+      </div>
+    </div>
+
+    <button onclick="cekHasil()" style="background: rgb(163, 102, 227); border-radius: 8px; border: none; color: white; cursor: pointer; font-size: 15px; font-weight: bold; margin-top: 25px; padding: 10px 20px;" type="button">Lihat Hasil</button>
+  </form>
+
+  <div id="hasil" style="background: rgb(249, 244, 255); border-radius: 10px; border: 1px solid rgb(219, 198, 243); margin-top: 30px; padding: 20px;"></div>
+</div>
+
+<style>
+  .radio-label {
+    cursor: pointer;
+    position: relative;
+  }
+
+  .radio-label input[type="radio"] {
+    opacity: 0;
+    position: absolute;
+  }
+
+  .radio-label span {
+    display: inline-block;
+    background: #f4eaff;
+    border: 1px solid #d0b8f3;
+    border-radius: 8px;
+    padding: 8px 14px;
+    margin: 4px;
+    transition: all 0.3s;
+    font-size: 14px;
+  }
+
+  .radio-label input[type="radio"]:checked + span {
+    background: #cfa7f9;
+    color: #fff;
+    border-color: #a366e3;
+    font-weight: normal;
+  }
+</style>
+
+<script>
+  const pertanyaan = [
+    "1. Apakah kamu sering merasa kelelahan tanpa alasan yang jelas?",
+    "2. Apakah kamu sulit berkonsentrasi atau fokus belakangan ini?",
+    "3. Apakah kamu merasa cemas atau gelisah bahkan tanpa sebab yang jelas?",
+    "4. Apakah kamu merasa sedih, kosong, atau kehilangan semangat?",
+    "5. Apakah kamu mengalami kesulitan tidur atau tidur terlalu banyak?",
+    "6. Apakah kamu mudah marah, tersinggung, atau merasa kewalahan oleh hal kecil?",
+    "7. Apakah kamu merasa tidak tertarik melakukan hal-hal yang biasanya kamu suka?"
+  ];
+
+  const kutipan = [
+    "Langkah kecil seperti ini mungkin terasa biasa, tapi sebenarnya itulah yang menjaga semangatmu tetap hidup.",
+    "Kalau kamu bisa menemukan alasan untuk bersyukur hari ini, berarti harapan itu masih ada. Dan itu sangat berharga.",
+    "Terima kasih sudah berbagi. Setiap hal yang kamu syukuri hari ini adalah bentuk keberanian untuk tetap bertahan.",
+    "Kamu sedang melatih hatimu untuk peka terhadap keindahan hidup. Itu adalah bentuk kekuatan yang lembut tapi nyata.",
+    "Hebat sekali kamu bisa menyadari hal itu. Tidak semua orang mampu menghargai momen sederhana."
+  ];
+
+  const container = document.getElementById("pertanyaan");
+
+  pertanyaan.forEach((q, i) => {
+    const el = document.createElement("div");
+    el.className = "question-block";
+    el.style.marginBottom = "25px";
+    el.style.padding = "10px 0";
+    el.style.borderBottom = "1px solid #eee";
+
+    const options = ["Tidak Pernah", "Kadang-kadang", "Sering", "Hampir setiap hari"];
+
+    const radioHTML = options.map((label, idx) => `
+      <label class="radio-label">
+        <input type="radio" name="q${i}" value="${idx}">
+        <span>${label}</span>
+      </label>
+    `).join('');
+
+    el.innerHTML = `
+      <label style="font-weight:600;display:block;margin-bottom:8px;color:#4c2a6d;">${q}</label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">${radioHTML}</div>
+    `;
+    container.appendChild(el);
+  });
+
+  function toggleSyukur() {
+    const val = document.getElementById("syukur").value;
+    document.getElementById("syukurBox").style.display = val === "Sudah" ? "block" : "none";
+  }
+
+  function cekHasil() {
+    let total = 0;
+    let valid = true;
+    for (let i = 0; i < pertanyaan.length; i++) {
+      const selected = document.querySelector(`input[name="q${i}"]:checked`);
+      if (!selected) {
+        valid = false;
+        break;
+      }
+      total += parseInt(selected.value);
+    }
+
+    if (!valid) {
+      document.getElementById("hasil").innerHTML = `<div style="color:#c0392b;font-weight:bold;">⚠️ Silakan isi semua pertanyaan terlebih dahulu sebelum melihat hasil evaluasi.</div>`;
+      return;
+    }
+
+    let kategori = "", saran = "";
+    if (total <= 6) {
+      kategori = " Rendah (Sehat)";
+      saran = "- Luangkan waktu untuk hal yang kamu suka.<br>- Sapa orang terdekat.<br>- Nikmati malam dengan tenang.";
+    } else if (total <= 13) {
+      kategori = " Sedang";
+      saran = "- Ambil jeda dan tarik napas dalam.<br>- Pikirkan satu hal kecil yang membuatmu tersenyum.<br>- Dengarkan musik santai.";
+    } else if (total <= 18) {
+      kategori = " Tinggi";
+      saran = "- Duduk tenang dan rasakan napasmu.<br>- Tulis hal-hal kecil yang menenangkan.<br>- Lakukan satu hal saja hari ini.";
+    } else {
+      kategori = " Sangat Tinggi";
+      saran = "- Ambil waktu untuk dirimu sendiri.<br>- Hubungi seseorang yang kamu percaya.<br>- Hari ini bukan akhir dari segalanya.";
+    }
+
+    let syukurStatus = document.getElementById("syukur").value;
+    let isi = document.getElementById("syukurIsi").value.trim();
+    let tanggapan = "";
+
+    if (syukurStatus === "Sudah" && isi) {
+      let quote = kutipan[Math.floor(Math.random() * kutipan.length)];
+      tanggapan = `💌 <i>Terima kasih sudah berbagi hal yang kamu syukuri.</i><br><blockquote style="background:#eee6f9;padding:10px 15px;border-left:4px solid #b085e9;font-style:italic;">“${isi}”</blockquote><p>${quote} 💛</p>`;
+    } else if (syukurStatus === "Sudah") {
+      tanggapan = "💡 Kamu bisa tuliskan hal kecil yang kamu syukuri agar hatimu terasa lebih ringan.";
+    } else {
+      tanggapan = "🌧️ Kadang kita lupa bersyukur. Tapi masih ada banyak hal kecil yang patut dihargai hari ini 💛";
+    }
+
+    document.getElementById("hasil").innerHTML = `
+      <h3>📊 Hasil Evaluasi</h3>
+      <strong>Skor Kamu:</strong> ${total}/21<br>
+      <strong>Kategori:</strong> ${kategori}<br><br>
+      <h4>💡 Tips Harian:</h4>
+      <p>${saran}</p>
+      <hr>
+      <h4>🌼 Tentang Bersyukur:</h4>
+      <p>${tanggapan}</p>
+    `;
+  }
+</script>
